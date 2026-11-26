@@ -6,6 +6,16 @@ Built with **React 18 (Vite)**, **Tailwind CSS v3**, and **Framer Motion**, feat
 
 ---
 
+
+---
+
+## GrowthX Off Campus
+
+This project is part of my GrowthX Off Campus journey.
+
+**Off Campus Code:** `MA7R5V`
+
+
 ## 🛠️ Tech Stack & Features
 
 - **Core Framework:** React 18 (Vite 5)
