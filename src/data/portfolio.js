@@ -8,6 +8,7 @@ export const hero = {
   resumeUrl: "https://drive.google.com/file/d/1Nz2AmiWbBcT22ZLd_xpf_NlX_mpFQoLw/view?usp=sharing",
   pragatixLive: "https://pragatix.in",
   pragatixPlayStore: "https://play.google.com/store/apps/details?id=jjcet.PragatiX",
+  pragatixAppStore: "https://apps.apple.com/us/app/pragatix/id6814354285",
   stats: [
     { label: "Academic Standing", value: "8.3/10 CGPA" },
     { label: "Platform Reach", value: "100+ users served" },
