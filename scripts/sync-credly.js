@@ -61,8 +61,20 @@ https.get(CREDLY_URL, options, (res) => {
         };
       });
 
-      // Also ensure accredited badges like ISC2 Candidate are included if not yet indexed in Credly's public profile JSON
+      // Also ensure accredited badges like Databricks Academy & ISC2 Candidate are included if not yet indexed in Credly's public profile JSON
       const existingBadgeUrls = new Set(badges.map((b) => b.credentialUrl));
+      if (!existingBadgeUrls.has('https://api.accredible.com/v1/obi/badge_assertions/9293e9fa-fc35-4cb6-88e5-f472d6953e4b')) {
+        badges.unshift({
+          id: '9293e9fa-fc35-4cb6-88e5-f472d6953e4b',
+          title: 'Academy Accreditation - Databricks Fundamentals',
+          issuer: 'Databricks Academy',
+          image: 'https://images.credly.com/size/680x680/images/e00584aa-7515-4254-93c9-0b9586f57978/37bd539b311c02ff22a09623135d5cb5_cached_image_20261128-32-2cjciz.png',
+          credentialUrl: 'https://api.accredible.com/v1/obi/badge_assertions/9293e9fa-fc35-4cb6-88e5-f472d6953e4b',
+          issuedAt: '2026-11-28',
+          expiresAt: null,
+          alt: 'Academy Accreditation - Databricks Fundamentals Badge'
+        });
+      }
       if (!existingBadgeUrls.has('https://www.credly.com/badges/3c8c1446-a14e-41ab-aea5-d899194d9afa/public_url')) {
         badges.push({
           id: '3c8c1446-a14e-41ab-aea5-d899194d9afa',

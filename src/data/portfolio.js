@@ -240,6 +240,13 @@ export const education = [
 
 export const badgeCertifications = [
   {
+    title: "Academy Accreditation - Databricks Fundamentals",
+    issuer: "Databricks Academy",
+    image: "https://images.credly.com/size/680x680/images/e00584aa-7515-4254-93c9-0b9586f57978/37bd539b311c02ff22a09623135d5cb5_cached_image_20261128-32-2cjciz.png",
+    credentialUrl: "https://api.accredible.com/v1/obi/badge_assertions/9293e9fa-fc35-4cb6-88e5-f472d6953e4b",
+    alt: "Academy Accreditation - Databricks Fundamentals Badge"
+  },
+  {
     title: "Machine Learning Operations (MLOps) for Generative AI",
     issuer: "Google Cloud",
     image: "https://cdn.qwiklabs.com/BVV%2Fj%2F0h1ZRwMel0M0Ip3uZcNXd%2FzeWEqkZLZ2umN3E%3D",
@@ -342,6 +349,12 @@ export const certifications = [
 ];
 
 export const additionalCertifications = [
+  {
+    name: "Academy Accreditation - Databricks Fundamentals",
+    issuer: "Databricks Academy",
+    date: "Nov 2026",
+    verificationUrl: "https://api.accredible.com/v1/obi/badge_assertions/9293e9fa-fc35-4cb6-88e5-f472d6953e4b"
+  },
   {
     name: "Cyber Threat Intelligence Analyst",
     issuer: "ArcX",
@@ -463,6 +476,13 @@ export const achievements = [
 ];
 
 export const blog = [
+  {
+    platform: "Medium",
+    title: "Did AI Just Break RSA-2048? The Cybersecurity Rumour Everyone Is Talking About",
+    date: "November 2026",
+    description: "Investigating the viral cybersecurity rumour claiming AI broke RSA-2048 encryption following Elon Musk's reaction. A technical breakdown explaining prime factorization complexities, why verified evidence is absent, and what this means for modern cryptography.",
+    link: "https://medium.com/@stharsan.cs/did-ai-just-break-rsa-2048-the-cybersecurity-rumour-everyone-is-talking-about-f666bd0c35e0"
+  },
   {
     platform: "Event recap",
     title: "AWS Future Builders Connect 2026",

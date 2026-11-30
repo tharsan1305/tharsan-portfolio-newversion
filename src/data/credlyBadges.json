@@ -1,5 +1,15 @@
 [
   {
+    "id": "9293e9fa-fc35-4cb6-88e5-f472d6953e4b",
+    "title": "Academy Accreditation - Databricks Fundamentals",
+    "issuer": "Databricks Academy",
+    "image": "https://images.credly.com/size/680x680/images/e00584aa-7515-4254-93c9-0b9586f57978/37bd539b311c02ff22a09623135d5cb5_cached_image_20261128-32-2cjciz.png",
+    "credentialUrl": "https://api.accredible.com/v1/obi/badge_assertions/9293e9fa-fc35-4cb6-88e5-f472d6953e4b",
+    "issuedAt": "2026-11-28",
+    "expiresAt": null,
+    "alt": "Academy Accreditation - Databricks Fundamentals Badge"
+  },
+  {
     "id": "d4fd4253-6969-4437-8a5a-2f9883ff7c07",
     "title": "AI Skills Passport",
     "issuer": "Microsoft Elevate",
