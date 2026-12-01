@@ -10,6 +10,16 @@
     "alt": "Academy Accreditation - Databricks Fundamentals Badge"
   },
   {
+    "id": "de68a944-aa0e-42cd-bdad-24fe0d21b32a",
+    "title": "AWS Educate Machine Learning Foundations - Training Badge",
+    "issuer": "Amazon Web Services Training and Certification",
+    "image": "https://images.credly.com/size/680x680/images/247efe36-9fa6-4209-ad56-0fd522283872/blob",
+    "credentialUrl": "https://www.credly.com/badges/de68a944-aa0e-42cd-bdad-24fe0d21b32a/public_url",
+    "issuedAt": "2026-12-01",
+    "expiresAt": null,
+    "alt": "AWS Educate Machine Learning Foundations - Training Badge Badge"
+  },
+  {
     "id": "d4fd4253-6969-4437-8a5a-2f9883ff7c07",
     "title": "AI Skills Passport",
     "issuer": "Microsoft Elevate",
