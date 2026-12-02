@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, MapPin, Building2, ExternalLink, X, ChevronRight, Sparkles } from 'lucide-react';
-import { FaLinkedin } from 'react-icons/fa';
+import { Calendar, MapPin, Building2, ExternalLink, X, ChevronRight, Sparkles, Users, HeartHandshake } from 'lucide-react';
+import { FaLinkedin, FaAws } from 'react-icons/fa';
 import { events } from '../data/events';
 
 // Status badge color mapping
@@ -155,12 +155,16 @@ const Events = () => {
   // Check if an event has extra detail fields
   const hasExtraDetails = (e) => {
     return Boolean(
+      e.bannerImage ||
       (e.shortDescription && e.shortDescription.trim()) ||
       (e.topics && e.topics.length > 0) ||
+      (e.speakers && e.speakers.length > 0) ||
+      (e.specialThanks && e.specialThanks.trim()) ||
       (e.takeaway && e.takeaway.trim()) ||
       (e.team && e.team.length > 0) ||
       (e.result && e.result.trim()) ||
-      e.linkedinUrl
+      e.linkedinUrl ||
+      e.articleUrl
     );
   };
 
@@ -313,26 +317,41 @@ const Events = () => {
                   </div>
                 </div>
 
-                {/* Bottom Row: View details link + Optional Direct LinkedIn Button */}
+                {/* Bottom Row: View details link + Optional Direct Article/LinkedIn Icon */}
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
                   <span className="text-[#2F6BFF] group-hover:text-[#2557D6] inline-flex items-center gap-1">
                     <span>View details</span>
                     <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                   </span>
 
-                  {event.linkedinUrl && (
-                    <a
-                      href={event.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 p-1.5 text-slate-400 hover:text-[#0A66C2] hover:bg-blue-50/70 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]"
-                      aria-label={`Open LinkedIn post for ${event.name} in a new tab`}
-                      title="View LinkedIn post"
-                    >
-                      <FaLinkedin size={15} />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-1">
+                    {event.articleUrl && (
+                      <a
+                        href={event.articleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 p-1.5 text-slate-400 hover:text-[#FF9900] hover:bg-orange-50/70 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9900]"
+                        aria-label={`Read AWS Builder Center article for ${event.name} in a new tab`}
+                        title="Read on AWS Builder Center"
+                      >
+                        <FaAws size={16} />
+                      </a>
+                    )}
+                    {event.linkedinUrl && (
+                      <a
+                        href={event.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 p-1.5 text-slate-400 hover:text-[#0A66C2] hover:bg-blue-50/70 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]"
+                        aria-label={`Open LinkedIn post for ${event.name} in a new tab`}
+                        title="View LinkedIn post"
+                      >
+                        <FaLinkedin size={15} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </button>
             );
@@ -356,7 +375,7 @@ const Events = () => {
             aria-modal="true"
             aria-labelledby="event-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-[480px] overflow-hidden relative flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
+            className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-[540px] overflow-hidden relative flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
           >
             {/* Modal Header */}
             <div className="p-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50/60">
@@ -423,6 +442,17 @@ const Events = () => {
             {/* Modal Body: Content blocks (hide every block whose field is empty) */}
             <div className="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
               
+              {/* Event Banner Image if present */}
+              {selectedEvent.bannerImage && (
+                <div className="rounded-xl overflow-hidden border border-slate-200/80 bg-slate-50 shadow-2xs">
+                  <img
+                    src={selectedEvent.bannerImage}
+                    alt={`${selectedEvent.name} Banner`}
+                    className="w-full h-auto aspect-video object-cover object-center"
+                  />
+                </div>
+              )}
+
               {/* Organizer if present */}
               {selectedEvent.organizer && (
                 <div className="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
@@ -449,7 +479,7 @@ const Events = () => {
                   {selectedEvent.topics && selectedEvent.topics.length > 0 && (
                     <div>
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Topics
+                        Key Learnings &amp; Topics
                       </h4>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedEvent.topics.map((topic, i) => (
@@ -462,6 +492,39 @@ const Events = () => {
                           </span>
                         ))}
                       </div>
+                    </div>
+                  )}
+
+                  {/* Speakers list if present */}
+                  {selectedEvent.speakers && selectedEvent.speakers.length > 0 && (
+                    <div>
+                      <h4 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <Users size={12} className="text-[#2F6BFF]" aria-hidden="true" />
+                        <span>Speakers</span>
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedEvent.speakers.map((speaker, i) => (
+                          <span
+                            key={i}
+                            className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-[#1F3864] border border-slate-200/70"
+                          >
+                            {speaker}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Special Thanks if present */}
+                  {selectedEvent.specialThanks && (
+                    <div>
+                      <h4 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <HeartHandshake size={12} className="text-[#FF9900]" aria-hidden="true" />
+                        <span>Special Thanks</span>
+                      </h4>
+                      <p className="text-xs text-slate-700 bg-orange-50/40 p-3 rounded-xl border border-orange-200/60 leading-relaxed">
+                        {selectedEvent.specialThanks}
+                      </p>
                     </div>
                   )}
 
@@ -505,19 +568,33 @@ const Events = () => {
 
             </div>
 
-            {/* Modal Footer: Primary button "View LinkedIn post" (only if linkedinUrl exists) */}
-            {selectedEvent.linkedinUrl && (
-              <div className="p-4 border-t border-slate-100 bg-slate-50/80">
-                <a
-                  href={selectedEvent.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-[#0A66C2] hover:bg-[#084e96] transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] focus-visible:ring-offset-2"
-                >
-                  <FaLinkedin size={15} />
-                  <span>View LinkedIn post</span>
-                  <ExternalLink size={13} />
-                </a>
+            {/* Modal Footer: Primary CTA buttons (AWS Builder Center article and/or LinkedIn post) */}
+            {(selectedEvent.articleUrl || selectedEvent.linkedinUrl) && (
+              <div className="p-4 border-t border-slate-100 bg-slate-50/80 flex flex-col gap-2">
+                {selectedEvent.articleUrl && (
+                  <a
+                    href={selectedEvent.articleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-[#232F3E] to-[#1F3864] hover:from-[#FF9900] hover:to-[#E68A00] hover:text-[#111827] transition-all duration-300 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9900] focus-visible:ring-offset-2"
+                  >
+                    <FaAws size={16} aria-hidden="true" />
+                    <span>{selectedEvent.articleLabel || 'Read Full Article on AWS Builder Center →'}</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+                {selectedEvent.linkedinUrl && (
+                  <a
+                    href={selectedEvent.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-[#0A66C2] hover:bg-[#084e96] transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] focus-visible:ring-offset-2"
+                  >
+                    <FaLinkedin size={15} />
+                    <span>View LinkedIn post</span>
+                    <ExternalLink size={13} />
+                  </a>
+                )}
               </div>
             )}
           </div>
